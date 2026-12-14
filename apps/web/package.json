@@ -21,7 +21,12 @@
     ],
     "embeds": [
       "packages/core"
-    ]
+    ],
+    "run": {
+      "requires": [],
+      "tasks": [],
+      "processes": []
+    }
   },
   "dependencies": {
     "@meridian/core": "workspace:*"
