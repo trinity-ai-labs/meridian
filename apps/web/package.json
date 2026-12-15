@@ -1,6 +1,15 @@
 {
   "name": "@meridian/web",
   "version": "0.1.1",
+  "homepage": "https://trinity-ai-labs.github.io/meridian/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trinity-ai-labs/meridian.git",
+    "directory": "apps/web"
+  },
+  "bugs": {
+    "url": "https://github.com/trinity-ai-labs/meridian/issues"
+  },
   "private": true,
   "type": "module",
   "scripts": {
