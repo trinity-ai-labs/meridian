@@ -9,10 +9,11 @@ describe('format', () => {
     expect(format(0.000123456789)).toBe('0.000123457');
   });
 
-  it('returns "0" for -0 and near-zero noise', () => {
+  it('returns "0" for zeros and keeps tiny values in exponent notation', () => {
     expect(format(-0)).toBe('0');
-    expect(format(2.8e-14)).toBe('0');
-    expect(format(-2.8e-14)).toBe('0');
+    expect(format(0)).toBe('0');
+    expect(format(1e-11)).toBe('1e-11');
+    expect(format(2.8e-14)).toBe('2.8e-14');
   });
 
   it('handles negative values', () => {
