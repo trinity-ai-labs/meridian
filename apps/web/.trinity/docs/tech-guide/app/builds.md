@@ -18,6 +18,10 @@ flowchart LR
 
 [vite.config.extension.ts](../../../../vite.config.extension.ts) builds `popup.html` into `dist/extension` with relative asset paths, no module preload and no inlined assets, so the popup has no inline script. A plugin emits `manifest.json` from `extension/manifest.json`, setting `version` from `package.json` through `writeManifestVersion` in `src/manifest-version.ts`. That function throws unless the version is 1 to 4 dot-separated integers.
 
+## Icons
+
+Static icons live in `public/`. The site's `index.html` links `favicon.svg`, `favicon-32.png` and `apple-touch-icon.png`. The extension manifest declares `icons` at 16, 32, 48 and 128 and the action's `default_icon` at 16 and 32, all from `public/icons/icon-<size>.png`; `extension/manifest.test.ts` pins those sizes.
+
 ## Converter form
 
 `mountConverter(root)` in `src/converter-form.ts` renders the form shared by the site (`main.ts`) and the popup (`popup.ts`), styled by `src/styles.css` (the Calm Teal theme, defined as role tokens with light and dark palettes). It labels every control, shows the result in a polite live region and reports bad input through an alert tied to the input with `aria-invalid` and `aria-describedby`.
