@@ -1,6 +1,6 @@
 {
   "name": "@meridian/cli",
-  "version": "0.2.0-rc.1",
+  "version": "0.2.0",
   "homepage": "https://github.com/trinity-ai-labs/meridian/tree/main/apps/cli#readme",
   "repository": {
     "type": "git",
