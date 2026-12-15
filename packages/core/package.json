@@ -1,6 +1,15 @@
 {
   "name": "@meridian/core",
   "version": "0.1.0",
+  "homepage": "https://github.com/trinity-ai-labs/meridian/tree/main/packages/core#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trinity-ai-labs/meridian.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/trinity-ai-labs/meridian/issues"
+  },
   "private": true,
   "type": "module",
   "trinity": {
