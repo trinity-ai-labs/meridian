@@ -46,6 +46,14 @@ describe('packed @meridian/sdk', () => {
       join(scratch, 'cjs-list.cjs'),
       "const { listUnits } = require('@meridian/sdk');\nconsole.log(listUnits('mass').join(','));\n",
     );
+    writeFileSync(
+      join(scratch, 'esm-parse.mjs'),
+      "import { parseValue } from '@meridian/sdk';\nconsole.log(parseValue(' 2.5 '));\n",
+    );
+    writeFileSync(
+      join(scratch, 'cjs-parse.cjs'),
+      "const { parseValue } = require('@meridian/sdk');\nconsole.log(parseValue(' 2.5 '));\n",
+    );
     const install = ['install', tgz, '--no-audit', '--no-fund'];
     try {
       run('npm', [...install, '--offline'], scratch);
@@ -103,12 +111,18 @@ describe('packed @meridian/sdk', () => {
       expect(dts).not.toMatch(/from\s+['"]\.\.?\//);
       expect(dts).toContain('convert');
       expect(dts).toContain('listUnits');
+      expect(dts).toContain('parseValue');
     }
   });
 
   it('exposes listUnits from ESM and CJS', () => {
     expect(run(process.execPath, ['esm-list.mjs'], scratch).trim()).toBe('g,kg,lb,oz');
     expect(run(process.execPath, ['cjs-list.cjs'], scratch).trim()).toBe('g,kg,lb,oz');
+  });
+
+  it('exposes parseValue from ESM and CJS', () => {
+    expect(run(process.execPath, ['esm-parse.mjs'], scratch).trim()).toBe('2.5');
+    expect(run(process.execPath, ['cjs-parse.cjs'], scratch).trim()).toBe('2.5');
   });
 
   it('works from ESM and CJS with core bundled in', () => {

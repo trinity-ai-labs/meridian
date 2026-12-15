@@ -15,7 +15,7 @@ const def = (
   dimension: Dimension,
   scale: number,
   offset = 0,
-): UnitDef => ({ symbol, name, dimension, scale, offset });
+): UnitDef => Object.freeze({ symbol, name, dimension, scale, offset });
 
 const UNIT_LIST: UnitDef[] = [
   def('m', 'metre', 'length', 1),
@@ -35,8 +35,8 @@ const UNIT_LIST: UnitDef[] = [
   def('K', 'kelvin', 'temperature', 1, 0),
 ];
 
-export const UNITS: Readonly<Record<string, UnitDef>> = Object.fromEntries(
-  UNIT_LIST.map((u) => [u.symbol, u]),
+export const UNITS: Readonly<Record<string, UnitDef>> = Object.freeze(
+  Object.fromEntries(UNIT_LIST.map((u) => [u.symbol, u])),
 );
 
 /** Units of one dimension, in table order. */

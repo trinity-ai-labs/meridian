@@ -40,7 +40,54 @@ describe('convert', () => {
   });
 });
 
+describe('convert strictness', () => {
+  const msgOf = (fn: () => unknown): string => {
+    try {
+      fn();
+    } catch (e) {
+      return (e as Error).message;
+    }
+    return '';
+  };
+
+  it('rejects non-number input and overflow', () => {
+    expect(codeOf(() => convert('5', 'm', 'km'))).toBe('NOT_A_NUMBER');
+    expect(codeOf(() => convert(Infinity, 'm', 'km'))).toBe('INVALID_VALUE');
+    expect(codeOf(() => convert(1e308, 'km', 'mm'))).toBe('OUT_OF_RANGE');
+    expect(msgOf(() => convert(1e308, 'km', 'mm'))).toBe('Result out of range');
+  });
+
+  it('rejects below absolute zero', () => {
+    for (const [v, f, t] of [
+      [-1, 'K', 'C'],
+      [-300, 'C', 'K'],
+      [-500, 'F', 'C'],
+    ] as const) {
+      expect(codeOf(() => convert(v, f, t))).toBe('OUT_OF_RANGE');
+      expect(msgOf(() => convert(v, f, t))).toBe('Below absolute zero (0 K)');
+    }
+  });
+
+  it('snaps absolute zero and noise exactly', () => {
+    expect(convert(-459.67, 'F', 'K')).toBe(0);
+    expect(convert(-273.15, 'C', 'K')).toBe(0);
+    expect(format(convert(-459.67, 'F', 'C'))).toBe('-273.15');
+    expect(format(convert(1e-11, 'm', 'm'))).toBe('1e-11');
+  });
+});
+
 describe('units', () => {
+  it('is deeply frozen', () => {
+    expect(Object.isFrozen(UNITS)).toBe(true);
+    for (const u of Object.values(UNITS)) expect(Object.isFrozen(u)).toBe(true);
+    expect(() => {
+      (UNITS.m as { scale: number }).scale = 2;
+    }).toThrow();
+    expect(() => {
+      (UNITS as Record<string, unknown>).x = 1;
+    }).toThrow();
+  });
+
   it('holds the fifteen symbols with exact factors', () => {
     expect(Object.keys(UNITS)).toEqual([
       'm',
