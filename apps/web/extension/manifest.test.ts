@@ -1,4 +1,6 @@
 import { existsSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import manifest from './manifest.json';
 
@@ -19,7 +21,8 @@ describe('extension manifest', () => {
       ...Object.values(manifest.icons),
       ...Object.values(manifest.action.default_icon),
     ]) {
-      expect(existsSync(new URL(`../public/${p}`, import.meta.url)), p).toBe(true);
+      const file = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public', p);
+      expect(existsSync(file), p).toBe(true);
     }
   });
 });
