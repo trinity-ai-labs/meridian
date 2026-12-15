@@ -15,7 +15,12 @@ const codeOf = (fn: () => unknown): unknown => {
 };
 
 describe('convert', () => {
-  it.each(vectors)('$value $from -> $to = $expected', ({ value, from, to, expected }) => {
+  // Only numeric-`value` vectors with an `expected`; `input` (string) and `error` vectors run in golden.test.ts.
+  const numeric = vectors.filter(
+    (v): v is typeof v & { value: number; expected: string } =>
+      'value' in v && 'expected' in v && typeof v.value === 'number',
+  );
+  it.each(numeric)('$value $from -> $to = $expected', ({ value, from, to, expected }) => {
     expect(format(convert(value, from, to))).toBe(expected);
   });
 
