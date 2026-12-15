@@ -25,7 +25,21 @@
     "run": {
       "requires": [],
       "tasks": [],
-      "processes": []
+      "processes": [
+        {
+          "name": "web",
+          "run": "pnpm exec vite --port $PORT --strictPort --host 127.0.0.1",
+          "portVar": "PORT",
+          "kind": "web",
+          "ready": {
+            "http": "/",
+            "timeoutSeconds": 60
+          },
+          "targets": [
+            "GitHub Pages"
+          ]
+        }
+      ]
     }
   },
   "dependencies": {
