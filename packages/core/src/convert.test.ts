@@ -74,6 +74,12 @@ describe('convert strictness', () => {
     expect(format(convert(-459.67, 'F', 'C'))).toBe('-273.15');
     expect(format(convert(1e-11, 'm', 'm'))).toBe('1e-11');
   });
+
+  it('clamps a hair below absolute zero but refuses beyond the tolerance', () => {
+    expect(convert(-1e-10, 'K', 'C')).toBe(-273.15);
+    expect(convert(-1e-10, 'K', 'K')).toBe(0);
+    expect(() => convert(-1e-8, 'K', 'C')).toThrow('Below absolute zero (0 K)');
+  });
 });
 
 describe('units', () => {
