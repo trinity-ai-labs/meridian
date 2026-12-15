@@ -9,3 +9,5 @@ A test command runs against the services the build declares in `.trinity/structu
 | area | must be right | test type | checked by hand | probe tool |
 | --- | --- | --- | --- | --- |
 | packages (core, sdk) | same input, same answer or same refusal as the golden vectors, from the built bundle in ESM and CJS | unit tests plus built-artifact tests against the golden vectors; covers core, which has no `.trinity/docs` of its own | none | `vitest run packages/sdk/src/pack.test.ts` |
+
+The shared vectors live in `fixtures/golden-vectors.json`: numeric vectors carry an `expected` string, and `input`/`error` vectors pin refusals. Each surface replays them in its own golden test (here: packed SDK (ESM and CJS)). A test that sweeps the whole fixture must filter to numeric `value` vectors with `expected`, as `packages/core/src/convert.test.ts` does.

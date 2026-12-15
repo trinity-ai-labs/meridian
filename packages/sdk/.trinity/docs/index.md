@@ -16,3 +16,4 @@ Tests run as the `sdk` Vitest project (node environment), declared in the root `
 - [listUnits](tech-guide/api/list-units.md): the unit-listing export, its ordering and its error.
 - [hasUnit](tech-guide/api/has-unit.md): the unit-membership check built on `listUnits`.
 - [unitCount](tech-guide/api/unit-count.md): the unit-counting export, always the length of `listUnits`.
+- [Tests](rules/tests.md): what must be right and how it is probed.

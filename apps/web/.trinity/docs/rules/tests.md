@@ -9,3 +9,5 @@ A test command runs against the services the build declares in `.trinity/structu
 | area | must be right | test type | checked by hand | probe tool |
 | --- | --- | --- | --- | --- |
 | apps (CLI, web form, popup) | same input, same answer or same refusal as core | unit tests plus jsdom DOM tests; the golden vectors must pass | the deployed page renders the favicon | `vitest run` of the golden test (`golden.test.ts`) |
+
+The shared vectors live in `fixtures/golden-vectors.json`: numeric vectors carry an `expected` string, and `input`/`error` vectors pin refusals. Each surface replays them in its own golden test (here: web form and popup). A test that sweeps the whole fixture must filter to numeric `value` vectors with `expected`, as `packages/core/src/convert.test.ts` does.
