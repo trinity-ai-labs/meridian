@@ -15,7 +15,7 @@ Symbols are case-sensitive.
 
 ## Output
 
-- The result goes to stdout, formatted to 6 significant digits with trailing zeros trimmed. Values below `1e-10` in magnitude print `0`.
+- The result goes to stdout, formatted to 6 significant digits with trailing zeros trimmed. Small values print in exponent notation, for example `meridian 1e-11 m m` prints `1e-11`.
 - `--help` / `-h` prints usage to stdout; `--version` / `-v` prints the version. Both exit 0.
 
 ## Exit codes
