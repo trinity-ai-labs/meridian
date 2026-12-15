@@ -30,7 +30,7 @@ it. A package declares itself there, with target types spelled exactly (`Library
 
 - `packages/core` is embedded only and never published.
 - `packages/sdk` and `apps/web` may import `@meridian/core`.
-- `apps/cli` must not import core; it keeps its own table of the same shape (ESLint enforces this).
+- `apps/cli` builds on `@meridian/core` and bundles it into its build (core is a devDependency, so the packed CLI has no runtime dependency on it).
 - Nothing imports from `apps/*`.
 - `fixtures/` is test-only; nothing imports it at runtime.
 

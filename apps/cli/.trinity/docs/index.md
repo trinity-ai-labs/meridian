@@ -1,6 +1,6 @@
 # @meridian/cli
 
-The `@meridian/cli` package, the `meridian` command-line tool. It converts a value between units: `meridian <value> <from> <to>`. Its entry is [src/bin.ts](../../src/bin.ts). It does not embed `packages/core`; its conversion table is its own.
+The `@meridian/cli` package, the `meridian` command-line tool. It converts a value between units: `meridian <value> <from> <to>`. Its entry is [src/bin.ts](../../src/bin.ts). It builds on `@meridian/core`, which tsup bundles into `dist/meridian.js`.
 
 ## Commands
 
