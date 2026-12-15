@@ -11,3 +11,4 @@ Tests run as the `web` Vitest project in a `jsdom` environment, declared in the 
 ## Guide
 
 - [Builds and the converter form](tech-guide/app/builds.md): the site and popup builds, and the shared form.
+- [Tests](rules/tests.md): what must be right and how it is probed.

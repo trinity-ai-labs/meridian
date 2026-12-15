@@ -6,5 +6,6 @@ export default defineConfig({
   platform: 'node',
   target: 'node18',
   banner: { js: '#!/usr/bin/env node' },
+  noExternal: ['@meridian/core'],
   clean: true,
 });

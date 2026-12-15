@@ -1,6 +1,15 @@
 {
   "name": "@meridian/cli",
   "version": "0.2.0-rc.1",
+  "homepage": "https://github.com/trinity-ai-labs/meridian/tree/main/apps/cli#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trinity-ai-labs/meridian.git",
+    "directory": "apps/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/trinity-ai-labs/meridian/issues"
+  },
   "type": "module",
   "trinity": {
     "role": "package",
@@ -26,9 +35,12 @@
     "node": ">=18"
   },
   "scripts": {
-    "build": "tsup"
+    "build": "tsup",
+    "prepack": "tsup",
+    "release:check": "node scripts/release-check.mjs"
   },
   "devDependencies": {
+    "@meridian/core": "workspace:*",
     "tsup": "^9.0.0"
   }
 }

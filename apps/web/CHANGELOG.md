@@ -1,5 +1,7 @@
 # Changelog
 
+Note: backticks were stripped from the tag messages. See [release history notes](../../README.md#release-history-notes).
+
 ## 0.1.1 - 2026-11-13
 
 ### Highlights

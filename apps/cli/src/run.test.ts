@@ -77,6 +77,26 @@ describe('run', () => {
     expect(exec(['-1e3', 'm', 'km']).out).toBe('-1\n');
   });
 
+  it('explains comma decimals, absolute zero and range limits', () => {
+    expect(exec(['1,5', 'm', 'km'])).toEqual({
+      code: 2,
+      out: '',
+      err: 'meridian: not a number: "1,5" (use a dot as the decimal separator)\n',
+    });
+    expect(exec(['-500', 'F', 'C'])).toEqual({
+      code: 2,
+      out: '',
+      err: 'meridian: below absolute zero (0 K)\n',
+    });
+    expect(exec(['1e400', 'm', 'km'])).toEqual({
+      code: 2,
+      out: '',
+      err: 'meridian: value out of range\n',
+    });
+    expect(exec(['1e-11', 'm', 'm']).out).toBe('1e-11\n');
+    expect(exec(['-459.67', 'F', 'K']).out).toBe('0\n');
+  });
+
   describe('units', () => {
     const lists = JSON.parse(
       readFileSync(new URL('../../../fixtures/unit-lists.json', import.meta.url), 'utf8'),

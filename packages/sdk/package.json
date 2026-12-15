@@ -1,6 +1,15 @@
 {
   "name": "@meridian/sdk",
   "version": "0.3.0-rc.2",
+  "homepage": "https://github.com/trinity-ai-labs/meridian/tree/main/packages/sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trinity-ai-labs/meridian.git",
+    "directory": "packages/sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/trinity-ai-labs/meridian/issues"
+  },
   "description": "Tiny unit converter library for length, mass and temperature",
   "keywords": [
     "unit converter",
@@ -32,11 +41,6 @@
   ],
   "publishConfig": {
     "access": "public"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/LorenzoWynberg/meridian.git",
-    "directory": "packages/sdk"
   },
   "scripts": {
     "build": "tsup",

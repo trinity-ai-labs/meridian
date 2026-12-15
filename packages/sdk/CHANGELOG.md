@@ -1,5 +1,7 @@
 # Changelog
 
+Note: the RC tags are not on `main`, and backticks were stripped from tag messages. See [release history notes](../../README.md#release-history-notes).
+
 ## [Unreleased]
 
 ### 0.3.0-rc.2

@@ -1,5 +1,13 @@
 {
   "name": "meridian",
+  "homepage": "https://trinity-ai-labs.github.io/meridian/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trinity-ai-labs/meridian.git"
+  },
+  "bugs": {
+    "url": "https://github.com/trinity-ai-labs/meridian/issues"
+  },
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.10.0",

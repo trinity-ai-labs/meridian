@@ -1,9 +1,8 @@
 # CLI structure
 
 - [src/bin.ts](../../../../src/bin.ts): entry point; wires `process.stdout`/`stderr` and the stderr TTY flag into `run` and sets `process.exitCode`.
-- [src/run.ts](../../../../src/run.ts): `run(argv, io): number` parses arguments, writes through the injected `Io` (`stdout`, `stderr`, optional `isTTY`) and returns the exit code. Tests call it directly.
-- [src/table.ts](../../../../src/table.ts): unit table (`scale`, `offset` per unit, relative to the base unit of each dimension), `lookup`, `convert` as `(value * from.scale + from.offset - to.offset) / to.scale`, and `byDimension` for the usage text.
-- [src/format.ts](../../../../src/format.ts): `format` uses `toPrecision(6)`, trims trailing zeros, maps magnitudes under `1e-10` and `-0` to `0`.
-- [tsup.config.ts](../../../../tsup.config.ts): builds the bin.
+- [src/run.ts](../../../../src/run.ts): `run(argv, io): number` parses arguments, parses the value with `parseValue`, converts with `convert`/`format` from `@meridian/core`, maps `ConversionError` to a `meridian: ` stderr line and exit 2, writes through the injected `Io` (`stdout`, `stderr`, optional `isTTY`) and returns the exit code. Tests call it directly.
+- [tsup.config.ts](../../../../tsup.config.ts): builds the bin and bundles `@meridian/core` (`noExternal`).
+- [scripts/release-check.mjs](../../../../scripts/release-check.mjs): `release:check` builds, packs, installs the tarball in a scratch project and verifies the installed bin and the packed manifest.
 
-Numbers are accepted only in decimal form (optional sign, fraction, exponent). The CLI does not import `packages/core`.
+Numbers are accepted only in decimal form (optional sign, fraction, exponent).

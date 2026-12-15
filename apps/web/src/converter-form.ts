@@ -1,4 +1,4 @@
-import { ConversionError, convert, format, unitsFor } from '@meridian/core';
+import { ConversionError, convert, format, parseValue, unitsFor } from '@meridian/core';
 import type { Dimension } from '@meridian/core';
 
 const DIMENSIONS: Dimension[] = ['length', 'mass', 'temperature'];
@@ -110,15 +110,8 @@ export function mountConverter(root: HTMLElement): void {
       output.textContent = '';
       return;
     }
-    // Plain decimals only; a comma is a decimal separator, so "1,000" (ambiguous
-    // with a thousands separator) is rejected rather than read as 1.
-    const plain = /^[+-]?(\d+([.,]\d+)?|[.,]\d+)$/.test(trimmed) && !/,\d{3}$/.test(trimmed);
-    const n = plain ? Number(trimmed.replace(',', '.')) : NaN;
-    if (!Number.isFinite(n)) {
-      showError('Enter a number, for example 10 or 3.5.');
-      return;
-    }
     try {
+      const n = parseValue(value.value);
       output.textContent = format(convert(n, from.value, to.value));
     } catch (e) {
       if (e instanceof ConversionError) showError(e.message);
