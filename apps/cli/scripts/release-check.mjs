@@ -62,8 +62,12 @@ try {
   });
   step('manifest', () => {
     const text = sh('tar', ['-xzOf', tgz, 'package/package.json'], tmp);
-    for (const bad of ['@meridian/core', 'workspace:']) {
-      if (text.includes(bad)) throw new Error(`packed package.json contains "${bad}"`);
+    if (text.includes('workspace:')) throw new Error('packed package.json contains "workspace:"');
+    // core is bundled into dist, so it may stay a devDependency but never a runtime one
+    const packed = JSON.parse(text);
+    for (const field of ['dependencies', 'optionalDependencies', 'peerDependencies']) {
+      if (packed[field] && '@meridian/core' in packed[field])
+        throw new Error(`packed package.json lists "@meridian/core" under ${field}`);
     }
   });
   console.log(`release:check OK (@meridian/cli ${pkg.version})`);
