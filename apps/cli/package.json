@@ -36,6 +36,7 @@
   },
   "scripts": {
     "build": "tsup",
+    "prepack": "tsup",
     "release:check": "node scripts/release-check.mjs"
   },
   "devDependencies": {
