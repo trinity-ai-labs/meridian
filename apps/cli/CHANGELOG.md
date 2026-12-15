@@ -1,5 +1,7 @@
 # Changelog
 
+Note: the `0.2.0-rc.1` tag message describes the SDK, and backticks were stripped from it. See [release history notes](../../README.md#release-history-notes).
+
 ## [Unreleased]
 
 ### 0.2.0-rc.1
