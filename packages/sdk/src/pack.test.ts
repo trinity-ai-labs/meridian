@@ -1,6 +1,15 @@
 // @vitest-environment node
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  mkdtempSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -53,6 +62,31 @@ describe('packed @meridian/sdk', () => {
     writeFileSync(
       join(scratch, 'cjs-parse.cjs'),
       "const { parseValue } = require('@meridian/sdk');\nconsole.log(parseValue(' 2.5 '));\n",
+    );
+    copyFileSync(
+      join(pkgDir, '..', '..', 'fixtures', 'golden-vectors.json'),
+      join(scratch, 'vectors.json'),
+    );
+    const body = `
+const run = (v) => {
+  try {
+    const n = v.input !== undefined ? parseValue(v.input) : v.value;
+    return 'ok ' + format(convert(n, v.from, v.to));
+  } catch (e) {
+    return 'err ' + e.code;
+  }
+};
+for (const v of vectors) console.log(run(v));
+`;
+    writeFileSync(
+      join(scratch, 'golden.mjs'),
+      "import { readFileSync } from 'node:fs';\nimport { convert, format, parseValue } from '@meridian/sdk';\nconst vectors = JSON.parse(readFileSync(new URL('./vectors.json', import.meta.url), 'utf8'));" +
+        body,
+    );
+    writeFileSync(
+      join(scratch, 'golden.cjs'),
+      "const { convert, format, parseValue } = require('@meridian/sdk');\nconst vectors = require('./vectors.json');" +
+        body,
     );
     const install = ['install', tgz, '--no-audit', '--no-fund'];
     try {
@@ -129,5 +163,20 @@ describe('packed @meridian/sdk', () => {
     expect(run(process.execPath, ['esm.mjs'], scratch).trim()).toBe('6.21371');
     expect(run(process.execPath, ['cjs.cjs'], scratch).trim()).toBe('6.21371');
     expect(existsSync(join(scratch, 'node_modules', '@meridian', 'core'))).toBe(false);
+  });
+
+  it('agrees with the golden vectors from ESM and CJS', () => {
+    const vectors = JSON.parse(readFileSync(join(scratch, 'vectors.json'), 'utf8')) as {
+      expected?: string;
+      error?: string;
+    }[];
+    for (const file of ['golden.mjs', 'golden.cjs']) {
+      const lines = run(process.execPath, [file], scratch).split('\n').filter(Boolean);
+      expect(lines.length, file).toBe(vectors.length);
+      vectors.forEach((v, i) => {
+        const want = v.error !== undefined ? `err ${v.error}` : `ok ${v.expected}`;
+        expect(lines[i], `${file} vector ${i}`).toBe(want);
+      });
+    }
   });
 });
