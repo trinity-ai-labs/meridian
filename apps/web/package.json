@@ -28,7 +28,7 @@
       "processes": [
         {
           "name": "web",
-          "run": "pnpm exec vite --port $PORT --strictPort --host 127.0.0.1",
+          "run": "./node_modules/.bin/vite --port $PORT --strictPort --host 127.0.0.1",
           "portVar": "PORT",
           "kind": "web",
           "ready": {

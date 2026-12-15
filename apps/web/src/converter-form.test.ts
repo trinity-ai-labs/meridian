@@ -71,16 +71,51 @@ describe('converter form', () => {
     expect(f.output.textContent).toBe('');
   });
 
-  it('accepts a decimal comma but rejects ambiguous or non-decimal forms', () => {
+  const pick = (el: HTMLSelectElement, v: string) => {
+    el.value = v;
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+
+  it('accepts exponent notation', () => {
+    const f = setup();
+    pick(f.from, 'm');
+    pick(f.to, 'km');
+    type(f.value, '1e3');
+    expect(f.output.textContent).toBe('1');
+  });
+
+  it('refuses a decimal comma with a dot hint', () => {
     const f = setup();
     type(f.value, '1,5');
-    expect(f.error.hidden).toBe(true);
-    expect(f.output.textContent).toBe('0.932057');
-    for (const bad of ['1,000', '0x1F', '1e3']) {
+    expect(f.error.textContent).toBe('Not a number: "1,5" (use a dot as the decimal separator)');
+    expect(f.value.getAttribute('aria-invalid')).toBe('true');
+    expect(f.output.textContent).toBe('');
+  });
+
+  it('refuses hex and Infinity', () => {
+    const f = setup();
+    for (const bad of ['0x10', 'Infinity']) {
       type(f.value, bad);
-      expect(f.value.getAttribute('aria-invalid')).toBe('true');
-      expect(f.output.textContent).toBe('');
+      expect(f.error.textContent.startsWith('Not a number:')).toBe(true);
     }
+  });
+
+  it('surfaces core range errors', () => {
+    const f = setup();
+    pick(f.dimension, 'temperature');
+    pick(f.from, 'F');
+    pick(f.to, 'C');
+    type(f.value, '-500');
+    expect(f.error.textContent).toBe('Below absolute zero (0 K)');
+    pick(f.dimension, 'length');
+    pick(f.from, 'km');
+    pick(f.to, 'mm');
+    type(f.value, '1e308');
+    expect(f.error.textContent).toBe('Result out of range');
+    pick(f.from, 'm');
+    pick(f.to, 'm');
+    type(f.value, '1e-11');
+    expect(f.output.textContent).toBe('1e-11');
   });
 
   it('clears result and error on empty value', () => {
