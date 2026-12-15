@@ -22,4 +22,4 @@ flowchart LR
 
 `mountConverter(root)` in `src/converter-form.ts` renders the form shared by the site (`main.ts`) and the popup (`popup.ts`), styled by `src/styles.css` (the Calm Teal theme, defined as role tokens with light and dark palettes). It labels every control, shows the result in a polite live region and reports bad input through an alert tied to the input with `aria-invalid` and `aria-describedby`.
 
-Input is trimmed and must be a plain decimal: an optional sign, digits, and a `.` or `,` decimal separator. `1,000`, `0x1F` and `1e3` are rejected.
+Input is parsed by core's `parseValue`, exactly as in the CLI and SDK: an optional sign, digits, a `.` decimal separator and an optional exponent (`1e3` is accepted). `1,5` is refused with a hint to use a dot, and `0x10` and `Infinity` are refused as `Not a number`.
