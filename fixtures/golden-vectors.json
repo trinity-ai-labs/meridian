@@ -118,5 +118,143 @@
     "from": "K",
     "to": "C",
     "expected": "0"
+  },
+  {
+    "from": "m",
+    "to": "m",
+    "value": 1e-11,
+    "expected": "1e-11"
+  },
+  {
+    "from": "mm",
+    "to": "km",
+    "value": 0.00001,
+    "expected": "1e-11"
+  },
+  {
+    "from": "mm",
+    "to": "km",
+    "value": 1,
+    "expected": "0.000001"
+  },
+  {
+    "from": "F",
+    "to": "K",
+    "value": -459.67,
+    "expected": "0"
+  },
+  {
+    "from": "C",
+    "to": "F",
+    "value": -273.15,
+    "expected": "-459.67"
+  },
+  {
+    "from": "K",
+    "to": "C",
+    "value": 0,
+    "expected": "-273.15"
+  },
+  {
+    "from": "km",
+    "to": "mi",
+    "input": " 10 ",
+    "expected": "6.21371"
+  },
+  {
+    "from": "m",
+    "to": "km",
+    "input": "1e3",
+    "expected": "1"
+  },
+  {
+    "from": "m",
+    "to": "cm",
+    "input": "+1.5",
+    "expected": "150"
+  },
+  {
+    "from": "kg",
+    "to": "g",
+    "input": ".5",
+    "expected": "500"
+  },
+  {
+    "from": "m",
+    "to": "cm",
+    "input": "5.",
+    "expected": "500"
+  },
+  {
+    "from": "m",
+    "to": "km",
+    "input": "1,5",
+    "error": "NOT_A_NUMBER"
+  },
+  {
+    "from": "m",
+    "to": "km",
+    "input": "1,000",
+    "error": "NOT_A_NUMBER"
+  },
+  {
+    "from": "m",
+    "to": "km",
+    "input": "",
+    "error": "NOT_A_NUMBER"
+  },
+  {
+    "from": "m",
+    "to": "km",
+    "input": "   ",
+    "error": "NOT_A_NUMBER"
+  },
+  {
+    "from": "m",
+    "to": "km",
+    "input": "Infinity",
+    "error": "NOT_A_NUMBER"
+  },
+  {
+    "from": "m",
+    "to": "km",
+    "input": "NaN",
+    "error": "NOT_A_NUMBER"
+  },
+  {
+    "from": "m",
+    "to": "km",
+    "input": "0x10",
+    "error": "NOT_A_NUMBER"
+  },
+  {
+    "from": "m",
+    "to": "km",
+    "input": "abc",
+    "error": "NOT_A_NUMBER"
+  },
+  {
+    "from": "km",
+    "to": "mm",
+    "input": "1e308",
+    "error": "OUT_OF_RANGE"
+  },
+  {
+    "from": "m",
+    "to": "km",
+    "input": "1e400",
+    "error": "OUT_OF_RANGE"
+  },
+  {
+    "from": "F",
+    "to": "C",
+    "input": "-500",
+    "error": "OUT_OF_RANGE"
+  },
+  {
+    "from": "K",
+    "to": "C",
+    "input": "-1",
+    "error": "OUT_OF_RANGE"
   }
 ]
