@@ -22,6 +22,10 @@ flowchart LR
 
 Static icons live in `public/`. The site's `index.html` links `favicon.svg`, `favicon-32.png` and `apple-touch-icon.png`. The extension manifest declares `icons` at 16, 32, 48 and 128 and the action's `default_icon` at 16 and 32, all from `public/icons/icon-<size>.png`; `extension/manifest.test.ts` pins those sizes.
 
+## Link preview metadata
+
+`index.html` carries one `meta name="description"`, Open Graph tags (`title`, `description`, `type`, `url`, `image`) and Twitter tags (`card` set to `summary_large_image`, `title`, `description`, `image`). `og:description` and `twitter:description` equal the page description. `og:url` and the two image tags sit under the `homepage` in `package.json`, and `public/og-image.png` is a 1200x630 PNG. `src/metadata.test.ts` asserts all of this.
+
 ## Converter form
 
 `mountConverter(root)` in `src/converter-form.ts` renders the form shared by the site (`main.ts`) and the popup (`popup.ts`), styled by `src/styles.css` (the Calm Teal theme, defined as role tokens with light and dark palettes). It labels every control, shows the result in a polite live region and reports bad input through an alert tied to the input with `aria-invalid` and `aria-describedby`.
