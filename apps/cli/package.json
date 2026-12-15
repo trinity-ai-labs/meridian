@@ -9,7 +9,12 @@
         "type": "CLI",
         "label": "meridian CLI"
       }
-    ]
+    ],
+    "run": {
+      "requires": [],
+      "tasks": [],
+      "processes": []
+    }
   },
   "bin": {
     "meridian": "dist/meridian.js"
