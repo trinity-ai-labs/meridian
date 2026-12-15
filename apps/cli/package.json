@@ -21,9 +21,11 @@
     "node": ">=18"
   },
   "scripts": {
-    "build": "tsup"
+    "build": "tsup",
+    "release:check": "node scripts/release-check.mjs"
   },
   "devDependencies": {
+    "@meridian/core": "workspace:*",
     "tsup": "^9.0.0"
   }
 }

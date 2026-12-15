@@ -193,6 +193,9 @@ importers:
 
   apps/cli:
     devDependencies:
+      '@meridian/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       tsup:
         specifier: ^9.0.0
         version: 9.0.0(postcss@8.5.32)(typescript@5.9.3)

@@ -1,6 +1,6 @@
+import { ConversionError, UNITS, convert, format, parseValue, unitsFor } from '@meridian/core';
+import type { Dimension } from '@meridian/core';
 import pkg from '../package.json';
-import { format } from './format';
-import { byDimension, convert, lookup, symbolsOf } from './table';
 
 export interface Io {
   stdout: (text: string) => void;
@@ -8,18 +8,28 @@ export interface Io {
   isTTY?: boolean;
 }
 
+const KINDS: Dimension[] = ['length', 'mass', 'temperature'];
+
 function usage(): string {
-  const groups = byDimension();
   const lines = [
     'Usage: meridian <value> <from> <to>',
     '       meridian units <kind>',
     '',
     'Units:',
-    ...Object.entries(groups).map(([dim, units]) => `  ${dim}: ${units.join(' ')}`),
+    ...KINDS.map(
+      (dim) =>
+        `  ${dim}: ${unitsFor(dim)
+          .map((u) => u.symbol)
+          .join(' ')}`,
+    ),
     '',
     'Example: meridian 10 km mi',
   ];
   return lines.join('\n') + '\n';
+}
+
+function describe(e: ConversionError): string {
+  return `meridian: ${e.message.charAt(0).toLowerCase()}${e.message.slice(1)}`;
 }
 
 export function run(argv: string[], io: Io): number {
@@ -41,11 +51,13 @@ export function run(argv: string[], io: Io): number {
       io.stderr(usage());
       return 2;
     }
-    const symbols = symbolsOf(argv[1]);
-    if (!symbols) {
-      const kinds = Object.keys(byDimension()).join(', ');
-      return fail(`meridian: unknown kind "${argv[1]}" (valid: ${kinds})`);
+    const kind = KINDS.find((k) => k === argv[1]);
+    if (!kind) {
+      return fail(`meridian: unknown kind "${argv[1]}" (valid: ${KINDS.join(', ')})`);
     }
+    const symbols = unitsFor(kind)
+      .map((u) => u.symbol)
+      .sort();
     io.stdout(symbols.join('\n') + '\n');
     return 0;
   }
@@ -54,19 +66,21 @@ export function run(argv: string[], io: Io): number {
     return 2;
   }
   const [raw, fromSym, toSym] = argv;
-  const from = lookup(fromSym);
-  if (!from) return fail(`meridian: unknown unit "${fromSym}"`);
-  const to = lookup(toSym);
-  if (!to) return fail(`meridian: unknown unit "${toSym}"`);
-  const value = /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(raw.trim()) ? Number(raw) : NaN;
-  if (!Number.isFinite(value)) return fail(`meridian: not a number: "${raw}"`);
-  if (from.dimension !== to.dimension) {
-    return fail(
-      `meridian: cannot convert ${from.dimension} (${from.symbol}) to ${to.dimension} (${to.symbol})`,
-    );
+  if (!Object.hasOwn(UNITS, fromSym)) return fail(`meridian: unknown unit "${fromSym}"`);
+  if (!Object.hasOwn(UNITS, toSym)) return fail(`meridian: unknown unit "${toSym}"`);
+  try {
+    const value = parseValue(raw);
+    const from = UNITS[fromSym];
+    const to = UNITS[toSym];
+    if (from.dimension !== to.dimension) {
+      return fail(
+        `meridian: cannot convert ${from.dimension} (${from.symbol}) to ${to.dimension} (${to.symbol})`,
+      );
+    }
+    io.stdout(format(convert(value, fromSym, toSym)) + '\n');
+    return 0;
+  } catch (e) {
+    if (e instanceof ConversionError) return fail(describe(e));
+    throw e;
   }
-  const result = convert(value, from, to);
-  if (!Number.isFinite(result)) return fail('meridian: result out of range');
-  io.stdout(format(result) + '\n');
-  return 0;
 }
